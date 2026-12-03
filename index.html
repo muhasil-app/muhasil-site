@@ -470,7 +470,6 @@ footer a:hover{color:#fff}
             <span><span data-i="dl.size">الحجم</span> <b id="dlSize" dir="ltr"></b></span>
             <span><span data-i="dl.date">التاريخ</span> <b id="dlDate"></b></span>
           </div>
-          <p class="dl-alt"><a id="dlAll" href="https://github.com/muhasil-app/muhasil-site/releases" data-i="dl.all">كل الإصدارات وملاحظاتها</a></p>
           <p class="req" data-i="dl.req">يعمل على ويندوز 10 و11 بنظام 64 بت، ويُفتح من أي متصفح حديث.</p>
         </div>
         <ol class="steps">
@@ -608,7 +607,7 @@ const EN = {
   'ed.basic':'Basic','ed.basic.s':'For new agencies','ed.rec':'Recommended','ed.pro':'Professional','ed.pro.s':'For mid-sized agencies','ed.ent':'Enterprise','ed.ent.s':'For groups and branches',
   'ed.note':'The AI assistant is an optional add-on for any edition. Pricing depends on users and branches, so contact us for a quote.','ed.cta':'Request a quote',
   'dl.pill':'Free to try','dl.h':'Download Muhasil and start today','dl.p':'One installer carries everything it needs. No other software required.','dl.btn':'Download for Windows',
-  'dl.ver':'Version','dl.size':'Size','dl.date':'Date','dl.all':'All versions and release notes','dl.req':'Runs on 64-bit Windows 10 and 11, and opens in any modern browser.',
+  'dl.ver':'Version','dl.size':'Size','dl.date':'Date','dl.req':'Runs on 64-bit Windows 10 and 11, and opens in any modern browser.',
   's1.h':'Run the installer','s1.p':'Pick a language, and allow network access if staff will use it from their own computers.',
   's2.h':'Create your company','s2.p':'The program opens in your browser and asks for the company name and admin account. One minute.',
   's3.h':'Import and start','s3.p':'Upload the creditor’s Excel file, assign it to collectors and start following up right away.',
@@ -730,7 +729,6 @@ function renderDownload(){
 (function(){
   const base = `https://github.com/${CONFIG.releasesRepo}/releases`;
   document.getElementById('dlBtn').href = base + '/latest';
-  document.getElementById('dlAll').href = base;
   fetch(`https://api.github.com/repos/${CONFIG.releasesRepo}/releases/latest`, {headers:{Accept:'application/vnd.github+json'}})
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(j => {
